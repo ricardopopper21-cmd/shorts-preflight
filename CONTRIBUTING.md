@@ -17,3 +17,12 @@ exit with 1 and report two findings. Mention any platform you could not test.
 3. Check that the CLI exit codes, JSON fields and privacy properties still hold.
 4. Test an installed build and the Windows launcher before tagging a release.
 5. Write release notes with links to the fixes and any compatibility changes.
+
+## Editor tests
+
+Run `node --test tests/captions.test.cjs` with Node 22 or newer. It reads
+the embedded core so the file users download is the code under test.
+Run `python tests/browser.py` with Playwright, Chromium and FFmpeg installed.
+The test imports a synthetic WebM file, exports VTT, checks for unexpected
+network requests, and captures desktop and phone layouts. See the test
+workflow for setup. Do not commit generated screenshots of private material.

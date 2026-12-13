@@ -1,5 +1,44 @@
 # Shorts Preflight
 
+**Catch caption problems before you post.** Open a vertical cut and its captions
+side by side, fix overlaps and timing drift, then save an SRT or WebVTT copy.
+The editor runs offline in a single HTML file. No account, media uploads,
+extensions or server required.
+
+[Download the project ZIP](https://github.com/ricardopopper21-cmd/shorts-preflight/archive/refs/heads/main.zip)
+· [Report a problem](https://github.com/ricardopopper21-cmd/shorts-preflight/issues/new/choose)
+
+## Start with the interactive demo
+
+Extract the ZIP and open **Shorts-Preflight.html** in a modern desktop browser.
+Try the built-in 12-second example before using your own video.
+
+1. Choose **Fix timing**. Review the two proposed trims and apply them.
+2. Select **Issues only**. Open the remaining fast caption and change its text
+   to “Sunrise!” to see all checks pass. Use **Undo** to compare.
+3. Drop a video and a subtitle file together. You can also paste plain captions.
+4. Choose **Sync** to shift every line. If your first cue is correct but the
+   last starts 300 ms early, enable gradual drift, enter 0 and 300, and review.
+5. Choose **SRT** or **VTT** and **Export**. Keep the original as a backup.
+
+## What the editor checks
+
+Overlapping cues, captions past the cut, out-of-order starts, reading speed
+and long lines. The default 20 characters per second and 42 per line are
+editable heuristics. Set your own cut and limits in **Check settings**.
+
+The vertical guide approximates interface coverage. Always check final
+placement in your publishing app. Preview position is not saved in plain
+subtitle files. The editor exports captions only. It cannot burn them into
+a video, generate transcripts or check the meaning of your text.
+
+Use plain UTF-8 SRT or WebVTT with up to 5,000 cues and a 2 MB input limit.
+Advanced VTT styles, identifiers and positioning are unsupported. Cue numbers
+are regenerated. Files stay in memory until you close the page. Video support
+depends on browser codecs. For frame-accurate checks, use the optional CLI.
+
+## Optional command-line checker
+
 Check a short video and its subtitles before uploading. A 60-second cut can look
 fine in an editor while the exported audio adds a fraction of a second, or a
 caption ends after the final frame. This tool reports where to look.
@@ -7,7 +46,7 @@ caption ends after the final frame. This tool reports where to look.
 The default target is **1080 × 1920, 60 fps, 60 seconds**. Change it to match
 your creative brief. These defaults are a production choice, not platform rules.
 
-## Try it in under a minute
+### Try the CLI
 
 Install [Python 3.10+](https://www.python.org/downloads/), extract the project,
 and open a terminal in the folder containing this README. Use `python3` on
@@ -28,7 +67,7 @@ FAIL subtitle_blocks=2
 
 Move the second cue to 59.100 seconds and trim its end to 60.000 to fix both.
 
-## Check a video
+### Check a video
 
 Install [FFmpeg](https://ffmpeg.org/download.html) with ffprobe on PATH.
 Run `ffprobe -version` to check the installation. Caption-only checks work
@@ -51,7 +90,7 @@ To install the command in your active Python environment, run
 `python -m pip install .` and use `shorts-preflight` in place of
 `python shorts_preflight.py`. No additional Python runtime packages are required.
 
-## Reading the results
+### Reading the results
 
 | Check | What triggers a finding |
 | --- | --- |
@@ -69,7 +108,7 @@ A successful check exits with 0. Findings exit with 1. Input or tool errors
 exit with 2. Use `--json` for status, observations and issues in build scripts.
 Invalid command-line syntax prints usage to stderr and exits with 2.
 
-## Scope and privacy
+### CLI scope and privacy
 
 Checks run locally. The program does not upload media, include caption text
 in normal reports, or modify inputs. Use trusted local files. Video checking

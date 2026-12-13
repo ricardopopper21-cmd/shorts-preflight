@@ -9,3 +9,4 @@ build/
 *.srt
 !examples/*.srt
 .env
+preview-*.png
