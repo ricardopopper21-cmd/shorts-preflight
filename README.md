@@ -8,6 +8,8 @@ extensions or server required.
 [Download the project ZIP](https://github.com/ricardopopper21-cmd/shorts-preflight/archive/refs/heads/main.zip)
 · [Report a problem](https://github.com/ricardopopper21-cmd/shorts-preflight/issues/new/choose)
 
+![Shorts Preflight showing an overlap, a fast caption and a late ending](docs/editor.png)
+
 ## Start with the interactive demo
 
 Extract the ZIP and open **Shorts-Preflight.html** in a modern desktop browser.
@@ -36,6 +38,12 @@ Use plain UTF-8 SRT or WebVTT with up to 5,000 cues and a 2 MB input limit.
 Advanced VTT styles, identifiers and positioning are unsupported. Cue numbers
 are regenerated. Files stay in memory until you close the page. Video support
 depends on browser codecs. For frame-accurate checks, use the optional CLI.
+
+## Help improve the editor
+
+Try a real export in the browser. Which warning saved you a re-export, or
+which warning was wrong? [Share feedback](https://github.com/ricardopopper21-cmd/shorts-preflight/issues/new?template=editor.md).
+A made-up example is enough. Never share private footage or client captions.
 
 ## Optional command-line checker
 

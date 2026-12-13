@@ -45,7 +45,7 @@ def check_editor(browser, folder, width, height):
     expect(page.locator("#fileName")).to_contain_text("90 × 160")
     expect(page.locator("#score")).to_have_text("1 to review")
     page.click("#play")
-    page.wait_for_function("document.querySelector('video').currentTime > 0.05")
+    expect(page.locator("#seek")).not_to_have_value("0")
     page.click("#paste")
     page.fill("#pasted", "1\n00:00:00,000 --> 00:00:00,900\n<img src=x>")
     page.click("#apply")

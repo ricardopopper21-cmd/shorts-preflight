@@ -1,5 +1,5 @@
 ---
-name: Report a false result
+name: Command-line checker bug
 about: Show a check that passed or failed unexpectedly
 title: ''
 ---
