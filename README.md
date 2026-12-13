@@ -125,6 +125,10 @@ the target, video and container end times.
 
 ## Development
 
+[![Test status](https://github.com/ricardopopper21-cmd/shorts-preflight/actions/workflows/test.yml/badge.svg)](https://github.com/ricardopopper21-cmd/shorts-preflight/actions/workflows/test.yml)
+
+Editor checks use `node --test tests/captions.test.cjs`. For a desktop and mobile viewport smoke test, see [the contributor guide](CONTRIBUTING.md).
+
 Run `python -m unittest discover -s tests -v`. The real-media test uses a
 temporary synthetic clip and skips if FFmpeg or ffprobe is unavailable.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reproduction and review steps.
